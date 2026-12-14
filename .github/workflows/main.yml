@@ -46,5 +46,7 @@ jobs:
             GIT_SSH_COMMAND="ssh -i /home/steve/.ssh/elliotkirk_deploy -o IdentitiesOnly=yes" git fetch origin main
             git reset --hard FETCH_HEAD
             yarn
+            export FARO_COLLECTOR_URL="https://faro-collector-prod-us-west-0.grafana.net/collect/48540dfe9f400cdc88ee8cb77b8779fd"
+            export FARO_ENVIRONMENT="production"
             yarn build
             echo "Deployed elliotkirk"
