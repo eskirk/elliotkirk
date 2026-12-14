@@ -162,13 +162,6 @@ export const App = () => {
             <a href="#/projects" className={onProjects ? "active" : undefined}>
               projects
             </a>
-            <button
-              type="button"
-              className="stats-btn"
-              onClick={() => fetch('/api/click?button=hello', { method: 'POST' })}
-            >
-              click me
-            </button>
           </nav>
         </div>
       </div>
