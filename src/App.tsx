@@ -135,6 +135,11 @@ export const App = () => {
     window.scrollTo(0, 0);
   }, [onProjects]);
 
+  // Record this visit on the stats API (fires once per page load).
+  useEffect(() => {
+    fetch('/api/visit');
+  }, []);
+
   return (
     <div className={`page-shell${onProjects ? " page-shell--scroll" : ""}`}>
       <div className="top-content container">
@@ -157,6 +162,13 @@ export const App = () => {
             <a href="#/projects" className={onProjects ? "active" : undefined}>
               projects
             </a>
+            <button
+              type="button"
+              className="stats-btn"
+              onClick={() => fetch('/api/click?button=hello', { method: 'POST' })}
+            >
+              click me
+            </button>
           </nav>
         </div>
       </div>
